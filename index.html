@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Después de Entrenar</title>
+  <meta name="description" content="Presentación: quién estuvo más cerca sobre la fecha de creación del ajedrez." />
+  <style>
+    :root{
+      --black:#050505;
+      --white:#f7f7f2;
+      --gray:#9a9a9a;
+      --line:rgba(247,247,242,.18);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:var(--black);
+      color:var(--white);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(circle at 50% 24%, black 0 35%, transparent 72%);
+      pointer-events:none;
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed; inset:-20%;
+      background:radial-gradient(circle at 50% 18%, rgba(255,255,255,.16), transparent 28%);
+      pointer-events:none;
+      z-index:-1;
+    }
+    .wrap{width:min(1120px, calc(100% - 36px)); margin:0 auto;}
+    header{min-height:100vh; display:grid; place-items:center; padding:72px 0; text-align:center; position:relative;}
+    .eyebrow{letter-spacing:.32em; text-transform:uppercase; color:var(--gray); font-size:13px; margin-bottom:22px;}
+    h1{font-size:clamp(56px, 12vw, 148px); line-height:.86; margin:0; text-transform:uppercase; letter-spacing:-.08em;}
+    .subtitle{font-size:clamp(18px, 3vw, 32px); max-width:850px; margin:28px auto 0; color:#deded8; line-height:1.2;}
+    .hero-actions{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:42px;}
+    a.btn{color:var(--black); background:var(--white); border:1px solid var(--white); border-radius:999px; padding:14px 22px; text-decoration:none; font-weight:800;}
+    a.btn.secondary{color:var(--white); background:transparent;}
+    .board{width:min(420px, 72vw); aspect-ratio:1; margin:54px auto 0; display:grid; grid-template-columns:repeat(8, 1fr); border:1px solid var(--white); box-shadow:0 24px 80px rgba(0,0,0,.55); transform:rotate(-2deg)}
+    .sq:nth-child(odd){background:var(--white)}
+    .sq:nth-child(even){background:var(--black)}
+    .row:nth-child(even) .sq:nth-child(odd){background:var(--black)}
+    .row:nth-child(even) .sq:nth-child(even){background:var(--white)}
+    .row{display:contents}
+    section{padding:86px 0; border-top:1px solid var(--line)}
+    .section-title{font-size:clamp(34px, 6vw, 76px); line-height:.92; letter-spacing:-.055em; margin:0 0 32px;}
+    .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
+    .card{border:1px solid var(--line); background:rgba(255,255,255,.035); border-radius:28px; padding:26px; min-height:190px; position:relative; overflow:hidden;}
+    .card::after{content:""; position:absolute; right:-60px; top:-60px; width:150px; height:150px; border:1px solid rgba(255,255,255,.12); border-radius:50%;}
+    .name{font-size:32px; font-weight:900; letter-spacing:-.04em;}
+    .guess{font-size:64px; font-weight:950; letter-spacing:-.08em; margin:18px 0 6px;}
+    .diff{color:var(--gray); font-size:15px;}
+    .winner{background:var(--white); color:var(--black); border-color:var(--white)}
+    .winner .diff{color:#4a4a4a}
+    .verdict{display:grid; grid-template-columns:1.05fr .95fr; gap:22px; align-items:stretch;}
+    .big{font-size:clamp(46px, 8vw, 112px); line-height:.85; letter-spacing:-.075em; font-weight:950; margin:0;}
+    .fact{font-size:22px; line-height:1.35; color:#e6e6df;}
+    .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing:-.04em;}
+    .timeline{display:grid; gap:14px; margin-top:28px;}
+    .trow{display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:center;}
+    .year{font-weight:900; font-size:22px; text-align:right;}
+    .bar{height:22px; border:1px solid var(--line); border-radius:999px; position:relative; overflow:hidden; background:rgba(255,255,255,.04)}
+    .bar span{display:block; height:100%; background:var(--white); width:var(--w);}
+    .note{color:var(--gray); font-size:15px; margin-top:18px; line-height:1.5;}
+    .map{border:1px solid var(--white); min-height:390px; border-radius:28px; display:grid; place-items:center; text-align:center; padding:28px; background:repeating-linear-gradient(45deg, rgba(255,255,255,.055), rgba(255,255,255,.055) 10px, transparent 10px, transparent 20px);}
+    .pin{width:72px; height:72px; border-radius:50% 50% 50% 0; border:3px solid var(--white); transform:rotate(-45deg); margin:0 auto 28px; display:grid; place-items:center; background:var(--black)}
+    .pin span{transform:rotate(45deg); font-size:28px; font-weight:900;}
+    .quote{font-size:clamp(28px, 5vw, 64px); letter-spacing:-.06em; line-height:.95; margin:0;}
+    footer{padding:42px 0 70px; color:var(--gray); text-align:center; border-top:1px solid var(--line)}
+    @media (max-width:820px){.grid,.verdict{grid-template-columns:1fr}.trow{grid-template-columns:82px 1fr}.guess{font-size:54px}.card{min-height:auto}.board{width:min(320px, 82vw)}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div>
+      <div class="eyebrow">Presentación oficial</div>
+      <h1>Después de<br>Entrenar</h1>
+      <p class="subtitle">El juicio histórico sobre quién estuvo más cerca de la fecha en que nació el ajedrez.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#veredicto">Ver ganador</a>
+        <a class="btn secondary" href="#origen">Ver punto histórico</a>
+      </div>
+      <div class="board" aria-label="Tablero de ajedrez decorativo">
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+        <div class="row"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap" id="veredicto">
+    <h2 class="section-title">La apuesta</h2>
+    <div class="grid">
+      <article class="card winner">
+        <div class="name">Jerónimo</div>
+        <div class="guess">1300</div>
+        <div class="diff">≈ 700 años de diferencia</div>
+      </article>
+      <article class="card">
+        <div class="name">Lucho</div>
+        <div class="guess">1500</div>
+        <div class="diff">≈ 900 años de diferencia</div>
+      </article>
+      <article class="card">
+        <div class="name">Valentin</div>
+        <div class="guess">1600</div>
+        <div class="diff">≈ 1000 años de diferencia</div>
+      </article>
+    </div>
+    <p class="note">Referencia usada para decidir: origen histórico del ajedrez como descendiente de <span class="mono">chaturanga</span>, alrededor del año 600 d.C.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="verdict">
+      <div class="card winner">
+        <p class="big">Ganó<br>Jerónimo.</p>
+      </div>
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom:18px">Por cercanía</h2>
+        <p class="fact">Aunque todos se fueron bastante adelante en el tiempo, la fecha de Jerónimo —1300— fue la más cercana al punto histórico aceptado: aprox. <strong>600 d.C.</strong></p>
+        <p class="note">Bonus: si la pregunta hubiera sido por el ajedrez moderno europeo —con la dama y el alfil moviéndose como hoy— Lucho habría quedado muy cerca, porque esas reglas se consolidaron entre 1475 y 1500.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="origen">
+    <h2 class="section-title">El punto histórico</h2>
+    <div class="verdict">
+      <div class="map">
+        <div>
+          <div class="pin"><span>IN</span></div>
+          <p class="quote">Norte de India<br><span style="color:var(--gray)">siglo VI d.C.</span></p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="fact"><strong>Origen considerado:</strong> India, en forma del juego <span class="mono">chaturanga</span>, alrededor del siglo VI d.C. —aproximadamente año 600.</p>
+        <p class="fact"><strong>Precisión honesta:</strong> no existe una ciudad, día o “acta de nacimiento” universalmente comprobada. El consenso histórico lo ubica en el subcontinente indio, especialmente el norte de India.</p>
+        <div class="timeline">
+          <div class="trow"><div class="year">600</div><div class="bar"><span style="--w:30%"></span></div></div>
+          <div class="trow"><div class="year">1300</div><div class="bar"><span style="--w:65%"></span></div></div>
+          <div class="trow"><div class="year">1500</div><div class="bar"><span style="--w:75%"></span></div></div>
+          <div class="trow"><div class="year">1600</div><div class="bar"><span style="--w:80%"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="quote">Veredicto final: el ajedrez nació mucho antes de lo que dijeron. Pero el más cerca fue Jerónimo.</p>
+  </section>
+
+  <footer>
+    Hecho en blanco y negro para resolver una discusión después de entrenar.
+  </footer>
+</body>
+</html>
